@@ -2,7 +2,7 @@
 name: Reisesuche
 on:
   schedule:
-    - cron: "17 5,10,15,19 * * *"   # 4-mal täglich (Uhrzeit in UTC)
+    - cron: "17 */3 * * *"          # 8-mal täglich, der Agent spart selbst
   workflow_dispatch:                # Start per Knopf
     inputs:
       test:
