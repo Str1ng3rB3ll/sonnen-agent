@@ -50,8 +50,8 @@ def main():
     flug = min(angebote, key=lambda f: f["price"], default=None)
     print(ziel["ort"], hin, zurueck, "Flug:", flug and flug["price"], fluege.get("error", ""))
 
-    # Hotel nur suchen, wenn neben dem Flug noch mindestens 100 € übrig sind
-    if flug and flug["price"] <= c["budget_euro"] - 100:
+    # Hotel nur suchen, wenn der Flug allein nicht schon über dem Budget liegt
+    if flug and flug["price"] <= c["budget_euro"]:
         hotels = suche({"engine": "google_hotels", "q": f'Hotels {ziel["ort"]}',
                         "check_in_date": hin, "check_out_date": zurueck,
                         "adults": 1, "rating": 8, "sort_by": 3})   # ab 4,0 Sterne Bewertung, billigste zuerst
@@ -61,6 +61,14 @@ def main():
         if hotel:
             preis = flug["price"] + hotel["total_rate"]["extracted_lowest"]
             print("Hotel:", hotel["name"], "Gesamt:", preis)
+            # Günstigsten Fund merken, auch über Budget
+            kennung = f'{ziel["code"]}-{hin}-{zurueck}'
+            b = stand.get("bester")
+            gestern_alt = str(dt.date.today() - dt.timedelta(days=14))
+            if not b or preis < b["preis"] or b["id"] == kennung or b["gefunden"] < gestern_alt:
+                stand["bester"] = {"id": kennung, "ort": ziel["ort"], "hin": str(hin),
+                                   "zurueck": str(zurueck), "preis": preis,
+                                   "gefunden": str(dt.date.today())}
             if preis <= c["budget_euro"]:
                 deal = {
                     "id": f'{ziel["code"]}-{hin}-{zurueck}', "ort": ziel["ort"],
@@ -81,6 +89,8 @@ def main():
 
     # Abgelaufene Angebote entfernen und speichern
     stand["deals"] = [x for x in stand["deals"] if x["hin"] > str(dt.date.today())]
+    if stand.get("bester") and stand["bester"]["hin"] <= str(dt.date.today()):
+        del stand["bester"]
     stand["geprueft"] = dt.datetime.now(dt.timezone.utc).isoformat()
     with open("deals.json", "w", encoding="utf-8") as f:
         json.dump(stand, f, ensure_ascii=False, indent=1)

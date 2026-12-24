@@ -14,12 +14,27 @@
   article { background:var(--karte); border-radius:1rem; padding:1rem; margin:1rem 0; border-left:.5rem solid var(--sonne) }
   h2 { margin:0; display:flex; justify-content:space-between; gap:1rem }
   a { display:inline-block; margin:.3rem .8rem 0 0; color:inherit; font-weight:600 }
+  details { background:var(--karte); border-radius:1rem; padding:1rem; margin-top:1rem }
+  label { display:block; margin:.5rem 0 }
+  input, button { font:inherit; padding:.4rem }
+  input[type=number] { width:5rem }
 </style>
 </head>
 <body>
 <h1>☀️ Sonnen-Agent</h1>
 <p id="status">Lade Angebote …</p>
+<p id="bester"></p>
 <div id="liste"></div>
+<details>
+  <summary>Suche ändern</summary>
+  <div id="ziele"></div>
+  <label>Budget in € <input id="budget" type="number"></label>
+  <label>Reisetage (mit Komma) <input id="tage" inputmode="decimal"></label>
+  <label>Flugzeiten von <input id="von" type="number" min="0" max="23"> bis <input id="bis" type="number" min="0" max="23"></label>
+  <button id="kopieren">Einstellungen kopieren</button>
+  <p id="hinweis"></p>
+  <a id="editor" hidden>config.json auf GitHub öffnen</a>
+</details>
 <script>
 // Holt deals.json direkt aus deinem GitHub-Speicher
 const nutzer = location.hostname.split('.')[0];
@@ -39,6 +54,9 @@ fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => 
   document.getElementById('status').textContent =
     'Zuletzt gesucht: ' + new Date(daten.geprueft).toLocaleString('de-DE') +
     (daten.deals.length ? '' : '. Noch kein Angebot unter deinem Budget.');
+  const b = daten.bester;
+  if (b) document.getElementById('bester').textContent =
+    `Günstigster Fund: ${b.ort}, ${datum(b.hin)} bis ${datum(b.zurueck)}, ${b.preis} € (Flug und Hotel, Stand ${datum(b.gefunden)})`;
   daten.deals.sort((a, b) => a.preis - b.preis).forEach(x => {
     const k = el('article', '', document.getElementById('liste'));
     const h = el('h2', '', k); el('span', x.ort, h); el('span', x.preis + ' €', h);
@@ -50,6 +68,43 @@ fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => 
   });
 }).catch(() => {
   document.getElementById('status').textContent = 'Noch keine Daten. Starte die Suche einmal in GitHub unter "Actions".';
+});
+
+// Formular: liest config.json und erzeugt den neuen Inhalt zum Einfügen
+const feld = id => document.getElementById(id);
+fetch('config.json?t=' + Date.now()).then(r => r.json()).then(c => {
+  const alle = {TFS:'Teneriffa', LPA:'Gran Canaria', FUE:'Fuerteventura', ACE:'Lanzarote',
+                HRG:'Hurghada', SSH:'Scharm El-Scheich', RMF:'Marsa Alam', AGA:'Agadir'};
+  c.ziele.forEach(z => alle[z.code] = z.ort);
+  Object.entries(alle).forEach(([code, ort]) => {
+    const l = el('label', '', feld('ziele'));
+    const haken = el('input', '', l);
+    haken.type = 'checkbox'; haken.value = code; haken.dataset.ort = ort;
+    haken.checked = c.ziele.some(z => z.code === code);
+    l.append(' ' + ort);
+  });
+  feld('budget').value = c.budget_euro;
+  feld('tage').value = c.reisetage.join(', ');
+  feld('von').value = c.uhrzeit_von;
+  feld('bis').value = c.uhrzeit_bis;
+
+  feld('kopieren').onclick = () => {
+    const ziele = [...document.querySelectorAll('#ziele input:checked')]
+      .map(h => ({code: h.value, ort: h.dataset.ort}));
+    const tage = feld('tage').value.split(/[^0-9]+/).map(Number).filter(n => n > 1);
+    const budget = Number(feld('budget').value);
+    if (!ziele.length || !tage.length || !budget) {
+      feld('hinweis').textContent = 'Bitte mindestens ein Ziel, Reisetage und Budget angeben.';
+      return;
+    }
+    const neu = {...c, ziele, reisetage: tage, budget_euro: budget,
+                 uhrzeit_von: Number(feld('von').value), uhrzeit_bis: Number(feld('bis').value)};
+    navigator.clipboard.writeText(JSON.stringify(neu, null, 2)).then(() => {
+      feld('hinweis').textContent = 'Kopiert. Jetzt öffnen, alles markieren, einfügen und "Commit changes" tippen.';
+      feld('editor').href = `https://github.com/${nutzer}/${projekt}/edit/main/config.json`;
+      feld('editor').hidden = false;
+    });
+  };
 });
 </script>
 </body>
