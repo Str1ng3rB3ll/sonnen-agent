@@ -14,12 +14,12 @@
       "ort": "Fuerteventura"
     },
     {
-      "code": "HRG",
-      "ort": "Hurghada"
-    },
-    {
       "code": "ACE",
       "ort": "Lanzarote"
+    },
+    {
+      "code": "HRG",
+      "ort": "Hurghada"
     },
     {
       "code": "SSH",
@@ -44,7 +44,7 @@
     5,
     8
   ],
-  "budget_euro": 500,
-  "uhrzeit_von": 7,
-  "uhrzeit_bis": 21
+  "budget_euro": 600,
+  "uhrzeit_von": 10,
+  "uhrzeit_bis": 20
 }
