@@ -1,0 +1,14 @@
+{
+  "abflug": "BER",
+  "ziele": [
+    {"code": "TFS", "ort": "Teneriffa"},
+    {"code": "LPA", "ort": "Gran Canaria"},
+    {"code": "FUE", "ort": "Fuerteventura"},
+    {"code": "HRG", "ort": "Hurghada"}
+  ],
+  "abflug_in_tagen": [14, 28, 45, 60],
+  "reisetage": [5, 7, 8],
+  "budget_euro": 500,
+  "uhrzeit_von": 7,
+  "uhrzeit_bis": 21
+}

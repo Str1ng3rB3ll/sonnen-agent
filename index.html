@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sonnen-Agent</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  /* Farben: Meer und Sonne, hell und dunkel */
+  :root { color-scheme: light dark; --bg:#e6f4f4; --text:#093b45; --karte:#fff; --sonne:#ffc93c }
+  @media (prefers-color-scheme: dark) { :root { --bg:#062a32; --text:#e6f4f4; --karte:#0d3c47 } }
+  body { margin:0 auto; max-width:34rem; padding:1rem; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif }
+  article { background:var(--karte); border-radius:1rem; padding:1rem; margin:1rem 0; border-left:.5rem solid var(--sonne) }
+  h2 { margin:0; display:flex; justify-content:space-between; gap:1rem }
+  a { display:inline-block; margin:.3rem .8rem 0 0; color:inherit; font-weight:600 }
+</style>
+</head>
+<body>
+<h1>☀️ Sonnen-Agent</h1>
+<p id="status">Lade Angebote …</p>
+<div id="liste"></div>
+<script>
+// Holt deals.json direkt aus deinem GitHub-Speicher
+const nutzer = location.hostname.split('.')[0];
+const projekt = location.pathname.split('/')[1];
+const quelle = `https://raw.githubusercontent.com/${nutzer}/${projekt}/main/deals.json?t=${Date.now()}`;
+
+// Baut ein Element mit sicherem Text
+function el(art, text, ziel) {
+  const e = document.createElement(art);
+  e.textContent = text || '';
+  if (ziel) ziel.appendChild(e);
+  return e;
+}
+const datum = d => new Date(d).toLocaleDateString('de-DE');
+
+fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => {
+  document.getElementById('status').textContent =
+    'Zuletzt gesucht: ' + new Date(daten.geprueft).toLocaleString('de-DE') +
+    (daten.deals.length ? '' : '. Noch kein Angebot unter deinem Budget.');
+  daten.deals.sort((a, b) => a.preis - b.preis).forEach(x => {
+    const k = el('article', '', document.getElementById('liste'));
+    const h = el('h2', '', k); el('span', x.ort, h); el('span', x.preis + ' €', h);
+    el('p', `${datum(x.hin)} bis ${datum(x.zurueck)}`, k);
+    el('p', `Direktflug ${x.airline}: ${x.flug} €`, k);
+    el('p', `${x.hotel} (Bewertung ${x.note || '?'} von 5)`, k);
+    el('a', 'Flug prüfen', k).href = x.flug_link;
+    el('a', 'Hotel prüfen', k).href = x.hotel_link;
+  });
+}).catch(() => {
+  document.getElementById('status').textContent = 'Noch keine Daten. Starte die Suche einmal in GitHub unter "Actions".';
+});
+</script>
+</body>
+</html>
