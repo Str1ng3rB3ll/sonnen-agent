@@ -9,13 +9,20 @@ on:
         description: "Nur Test-Push senden"
         type: boolean
         default: false
+      alarmtest:
+        description: "Fehler-Alarm testen"
+        type: boolean
+        default: false
 permissions:
   contents: write                   # darf deals.json speichern
 jobs:
   suche:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Absichtlicher Fehler (nur für den Alarm-Test)
+        if: ${{ inputs.alarmtest }}
+        run: exit 1
       - run: python3 agent.py
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
@@ -26,3 +33,13 @@ jobs:
           git config user.email "actions@github.com"
           git add deals.json 2>/dev/null || exit 0
           git diff --cached --quiet || (git commit -m "Neuer Stand" && git push)
+      # Läuft nur, wenn oben irgendetwas schiefgeht (Absturz, Kontingent leer, Datei fehlt)
+      - name: Fehler-Alarm aufs Handy
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl -s -H "Title: Sonnen-Agent: Fehler" \
+            -H "Click: https://github.com/${{ github.repository }}/actions" \
+            -d "Die Suche hat nicht geklappt. Antippen und das Protokoll ansehen." \
+            "https://ntfy.sh/$NTFY_TOPIC"
