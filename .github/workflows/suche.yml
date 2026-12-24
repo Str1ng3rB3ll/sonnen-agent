@@ -1,0 +1,28 @@
+# Zeitplaner (GitHub Actions). Speicherort: .github/workflows/suche.yml
+name: Reisesuche
+on:
+  schedule:
+    - cron: "17 5,10,15,19 * * *"   # 4-mal täglich (Uhrzeit in UTC)
+  workflow_dispatch:                # Start per Knopf
+    inputs:
+      test:
+        description: "Nur Test-Push senden"
+        type: boolean
+        default: false
+permissions:
+  contents: write                   # darf deals.json speichern
+jobs:
+  suche:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agent.py
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST: ${{ inputs.test }}
+      - run: |
+          git config user.name "Sonnen-Agent"
+          git config user.email "actions@github.com"
+          git add deals.json 2>/dev/null || exit 0
+          git diff --cached --quiet || (git commit -m "Neuer Stand" && git push)
