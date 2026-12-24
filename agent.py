@@ -148,26 +148,28 @@ def main():
         if hotel:
             preis = flug["price"] + hotel["total_rate"]["extracted_lowest"]
             print("Hotel:", hotel["name"], "Gesamt:", preis)
-            # Günstigsten Fund merken, auch über Budget
+            # Alle Infos und Links zu diesem Fund (nur seriöse Seiten)
             kennung = f'{ziel["code"]}-{hin}-{zurueck}'
+            start = flug["flights"][0].get("departure_airport", {}).get("time", "")
+            fund = {
+                "id": kennung, "ort": ziel["ort"], "hin": str(hin), "zurueck": str(zurueck),
+                "preis": preis, "flug": flug["price"], "airline": flug["flights"][0]["airline"],
+                "abflug": start[-5:],   # Uhrzeit des Hinflugs
+                "hotel": hotel["name"], "note": hotel.get("overall_rating"),
+                "bewertungen": hotel.get("reviews"), "km": km_zum_zentrum(hotel, ziel["code"]),
+                "flug_link": fluege["search_metadata"]["google_flights_url"],
+                "hotel_link": "https://www.booking.com/searchresults.de.html?" + urllib.parse.urlencode(
+                    {"ss": f'{hotel["name"]} {ziel["ort"]}', "checkin": hin,
+                     "checkout": zurueck, "group_adults": 1}),
+                "gefunden": str(dt.date.today()), "filter": 2}
+            # Günstigsten Fund merken, auch über Budget
             b = stand.get("bester")
             gestern_alt = str(dt.date.today() - dt.timedelta(days=14))
-            if not b or preis < b["preis"] or b["id"] == kennung or b["gefunden"] < gestern_alt:
-                stand["bester"] = {"id": kennung, "ort": ziel["ort"], "hin": str(hin),
-                                   "zurueck": str(zurueck), "preis": preis,
-                                   "gefunden": str(dt.date.today()), "filter": 2}
+            if (not b or "flug_link" not in b or preis < b["preis"]
+                    or b["id"] == kennung or b["gefunden"] < gestern_alt):
+                stand["bester"] = fund
             if preis <= c["budget_euro"]:
-                deal = {
-                    "id": f'{ziel["code"]}-{hin}-{zurueck}', "ort": ziel["ort"],
-                    "hin": str(hin), "zurueck": str(zurueck), "preis": preis,
-                    "flug": flug["price"], "airline": flug["flights"][0]["airline"],
-                    "hotel": hotel["name"], "note": hotel.get("overall_rating"),
-                    "bewertungen": hotel.get("reviews"), "km": km_zum_zentrum(hotel, ziel["code"]),
-                    # Nur Links zu seriösen Seiten
-                    "flug_link": fluege["search_metadata"]["google_flights_url"],
-                    "hotel_link": "https://www.booking.com/searchresults.de.html?" + urllib.parse.urlencode(
-                        {"ss": f'{hotel["name"]} {ziel["ort"]}', "checkin": hin,
-                         "checkout": zurueck, "group_adults": 1})}
+                deal = fund
                 alt = next((x for x in stand["deals"] if x["id"] == deal["id"]), None)
                 # Nur melden, wenn neu oder billiger
                 if not alt or preis < alt["preis"]:
