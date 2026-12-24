@@ -18,13 +18,14 @@
   label { display:block; margin:.5rem 0 }
   input, button { font:inherit; padding:.4rem }
   input[type=number] { width:5rem }
+  .knopf { display:block; text-align:center; background:var(--sonne); color:#093b45; border-radius:.7rem; padding:.8rem; margin:.5rem 0 0; text-decoration:none }
 </style>
 </head>
 <body>
 <h1>☀️ Sonnen-Agent</h1>
 <p id="status">Lade Angebote …</p>
-<p id="bester"></p>
 <div id="liste"></div>
+<div id="bester"></div>
 <details>
   <summary>Suche ändern</summary>
   <div id="ziele"></div>
@@ -54,19 +55,29 @@ fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => 
   document.getElementById('status').textContent =
     'Zuletzt gesucht: ' + new Date(daten.geprueft).toLocaleString('de-DE') +
     (daten.deals.length ? '' : '. Noch kein Angebot unter deinem Budget.');
-  const b = daten.bester;
-  if (b) document.getElementById('bester').textContent =
-    `Günstigster Fund: ${b.ort}, ${datum(b.hin)} bis ${datum(b.zurueck)}, ${b.preis} € (Flug und Hotel, Stand ${datum(b.gefunden)})`;
-  daten.deals.sort((a, b) => a.preis - b.preis).forEach(x => {
-    const k = el('article', '', document.getElementById('liste'));
+  // Zeichnet eine Karte mit Knöpfen zum Antippen
+  function karte(x, ueberschrift, ort) {
+    const k = el('article', '', ort);
+    if (ueberschrift) el('small', ueberschrift, k);
     const h = el('h2', '', k); el('span', x.ort, h); el('span', x.preis + ' €', h);
     el('p', `${datum(x.hin)} bis ${datum(x.zurueck)}`, k);
-    el('p', `Direktflug ${x.airline}: ${x.flug} €`, k);
+    if (!x.flug_link) {   // alter Fund ohne gespeicherte Links
+      el('p', 'Die Links kommen mit dem nächsten Fund.', k);
+      return;
+    }
+    el('p', `Direktflug ${x.airline}${x.abflug ? ', Hinflug ' + x.abflug + ' Uhr' : ''}: ${x.flug} €`, k);
     el('p', `${x.hotel}: ${x.note} von 5 (${x.bewertungen} Bewertungen)` +
       (x.km != null ? `, ${x.km} km zum Zentrum` : ''), k);
-    el('a', 'Flug prüfen', k).href = x.flug_link;
-    el('a', 'Hotel prüfen', k).href = x.hotel_link;
-  });
+    [['✈️ Zum Flug', x.flug_link], ['🏨 Zum Hotel', x.hotel_link]].forEach(([text, link]) => {
+      const a = el('a', text, k);
+      a.className = 'knopf'; a.href = link; a.target = '_blank';
+    });
+  }
+  const liste = document.getElementById('liste');
+  daten.deals.sort((a, b) => a.preis - b.preis).forEach(x => karte(x, '', liste));
+  const b = daten.bester;
+  if (b && !daten.deals.some(x => x.id === b.id))
+    karte(b, 'Günstigster Fund, Stand ' + datum(b.gefunden), document.getElementById('bester'));
 }).catch(() => {
   document.getElementById('status').textContent = 'Noch keine Daten. Starte die Suche einmal in GitHub unter "Actions".';
 });
