@@ -29,8 +29,9 @@
 <details>
   <summary>Suche ändern</summary>
   <div id="ziele"></div>
+  <p id="anzahl"></p>
   <label>Budget in € <input id="budget" type="number"></label>
-  <label>Reisetage (mit Komma) <input id="tage" inputmode="decimal"></label>
+  <label>Reisetage (z. B. 6-8 oder 5, 8) <input id="tage"></label>
   <label>Flugzeiten von <input id="von" type="number" min="0" max="23"> bis <input id="bis" type="number" min="0" max="23"></label>
   <button id="kopieren">Einstellungen kopieren</button>
   <p id="hinweis"></p>
@@ -82,18 +83,65 @@ fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => 
   document.getElementById('status').textContent = 'Noch keine Daten. Starte die Suche einmal in GitHub unter "Actions".';
 });
 
+// Macht aus "6-8, 10" die Liste 6, 7, 8, 10
+function tageLesen(text) {
+  const tage = new Set();
+  for (const [, von, bis] of text.matchAll(/(\d+)(?:\s*(?:-|–|bis)\s*(\d+))?/g))
+    for (let n = Number(von); n <= Math.min(Number(bis || von), 30); n++)
+      if (n > 1) tage.add(n);
+  return [...tage];
+}
+
 // Formular: liest config.json und erzeugt den neuen Inhalt zum Einfügen
 const feld = id => document.getElementById(id);
 fetch('config.json?t=' + Date.now()).then(r => r.json()).then(c => {
-  const alle = {TFS:'Teneriffa', LPA:'Gran Canaria', FUE:'Fuerteventura', ACE:'Lanzarote',
-                HRG:'Hurghada', SSH:'Scharm El-Scheich', RMF:'Marsa Alam', AGA:'Agadir'};
-  c.ziele.forEach(z => alle[z.code] = z.ort);
-  Object.entries(alle).forEach(([code, ort]) => {
-    const l = el('label', '', feld('ziele'));
-    const haken = el('input', '', l);
-    haken.type = 'checkbox'; haken.value = code; haken.dataset.ort = ort;
-    haken.checked = c.ziele.some(z => z.code === code);
-    l.append(' ' + ort);
+  // Ziele nach Ländern (Flughafen-Code: Ort)
+  const laender = {
+    'Spanien (Kanaren)': {TFS:'Teneriffa', LPA:'Gran Canaria', FUE:'Fuerteventura', ACE:'Lanzarote', SPC:'La Palma'},
+    'Ägypten': {HRG:'Hurghada', SSH:'Scharm El-Scheich', RMF:'Marsa Alam'},
+    'Marokko': {AGA:'Agadir', RAK:'Marrakesch'},
+    'Portugal': {FNC:'Madeira'},
+    'Kap Verde': {SID:'Sal', BVC:'Boa Vista'},
+    'Emirate': {DXB:'Dubai', AUH:'Abu Dhabi'},
+    'Spanien (Sommer)': {PMI:'Mallorca'},
+    'Griechenland (Sommer)': {HER:'Kreta', RHO:'Rhodos'},
+    'Türkei (Sommer)': {AYT:'Antalya'}
+  };
+  // Eigene Ziele aus config.json, die nicht in der Liste stehen
+  const bekannt = Object.values(laender).flatMap(Object.keys);
+  c.ziele.filter(z => !bekannt.includes(z.code))
+    .forEach(z => (laender['Andere'] ||= {})[z.code] = z.ort);
+
+  // Zeigt an, wie viel ausgewählt ist
+  const zaehlen = () => {
+    const n = document.querySelectorAll('#ziele input[data-ort]:checked').length;
+    feld('anzahl').textContent = `${n} Ziele ausgewählt. Je mehr Ziele, desto seltener kommt jedes dran.`;
+  };
+
+  Object.entries(laender).forEach(([land, orte]) => {
+    const gruppe = el('details', '', feld('ziele'));
+    const titel = el('summary', land, gruppe);
+    const ganz = el('input', '', el('label', '', gruppe));
+    ganz.type = 'checkbox';
+    ganz.parentElement.append(' Ganzes Land');
+    const haken = Object.entries(orte).map(([code, ort]) => {
+      const l = el('label', '', gruppe);
+      const h = el('input', '', l);
+      h.type = 'checkbox'; h.value = code; h.dataset.ort = ort;
+      h.checked = c.ziele.some(z => z.code === code);
+      l.append(' ' + ort);
+      return h;
+    });
+    const stand = () => {   // Häkchen beim Land und Zähler im Titel
+      const n = haken.filter(h => h.checked).length;
+      ganz.checked = n === haken.length;
+      ganz.indeterminate = n > 0 && n < haken.length;
+      titel.textContent = `${land} (${n}/${haken.length})`;
+      zaehlen();
+    };
+    ganz.onchange = () => { haken.forEach(h => h.checked = ganz.checked); stand(); };
+    haken.forEach(h => h.onchange = stand);
+    stand();
   });
   feld('budget').value = c.budget_euro;
   feld('tage').value = c.reisetage.join(', ');
@@ -101,9 +149,9 @@ fetch('config.json?t=' + Date.now()).then(r => r.json()).then(c => {
   feld('bis').value = c.uhrzeit_bis;
 
   feld('kopieren').onclick = () => {
-    const ziele = [...document.querySelectorAll('#ziele input:checked')]
+    const ziele = [...document.querySelectorAll('#ziele input[data-ort]:checked')]
       .map(h => ({code: h.value, ort: h.dataset.ort}));
-    const tage = feld('tage').value.split(/[^0-9]+/).map(Number).filter(n => n > 1);
+    const tage = tageLesen(feld('tage').value);
     const budget = Number(feld('budget').value);
     if (!ziele.length || !tage.length || !budget) {
       feld('hinweis').textContent = 'Bitte mindestens ein Ziel, Reisetage und Budget angeben.';
