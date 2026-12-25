@@ -1,19 +1,28 @@
 {
  "deals": [],
- "geprueft": "2026-12-25T06:20:09.263491+00:00",
+ "geprueft": "2026-12-25T16:39:26.799608+00:00",
  "heute": {
   "datum": "2026-12-25",
-  "suchen": 1,
+  "suchen": 3,
   "limit": 8
  },
- "nr": 10,
+ "nr": 11,
  "bester": {
-  "id": "TFS-2027-01-21-2027-01-25",
+  "id": "TFS-2027-02-08-2027-02-13",
   "ort": "Teneriffa",
-  "hin": "2027-01-21",
-  "zurueck": "2027-01-25",
-  "preis": 700,
-  "gefunden": "2026-12-24",
+  "hin": "2027-02-08",
+  "zurueck": "2027-02-13",
+  "preis": 1091,
+  "flug": 526,
+  "airline": "easyJet",
+  "abflug": "11:20",
+  "hotel": "Hollywood Mirage",
+  "note": 4.2,
+  "bewertungen": 4040,
+  "km": 1.4,
+  "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAyLTA4KABAB0gWUAdYFmoHCAESA0JFUnIHCAESA1RGUxooEgoyMDI3LTAyLTEzKABAB0gWUAdYFmoHCAESA1RGU3IHCAESA0JFUkABSAFwAZgBAQ&tfu=EgIIAQ",
+  "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Hollywood+Mirage+Teneriffa&checkin=2027-02-08&checkout=2027-02-13&group_adults=1",
+  "gefunden": "2026-12-25",
   "filter": 2
  }
 }
