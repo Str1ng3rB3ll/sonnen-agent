@@ -14,20 +14,8 @@
       "ort": "Fuerteventura"
     },
     {
-      "code": "ACE",
-      "ort": "Lanzarote"
-    },
-    {
       "code": "HRG",
       "ort": "Hurghada"
-    },
-    {
-      "code": "SSH",
-      "ort": "Scharm El-Scheich"
-    },
-    {
-      "code": "RMF",
-      "ort": "Marsa Alam"
     },
     {
       "code": "AGA",
@@ -41,10 +29,11 @@
     60
   ],
   "reisetage": [
-    5,
+    6,
+    7,
     8
   ],
   "budget_euro": 600,
-  "uhrzeit_von": 10,
-  "uhrzeit_bis": 20
+  "uhrzeit_von": 7,
+  "uhrzeit_bis": 22
 }
