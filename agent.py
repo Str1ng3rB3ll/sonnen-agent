@@ -81,7 +81,7 @@ def darf_suchen(stand):
     t = stand.get("heute", {})
     if t.get("datum") != str(heute):   # neuer Tag: Tagesbudget neu berechnen
         t = {"datum": str(heute), "suchen": 0,
-             "limit": max(1, rest // tage_bis_erneuerung(info, heute))}
+             "limit": max(1, rest // (2 * tage_bis_erneuerung(info, heute)))}   # Hälfte für Umrah Enterprises
     stand["heute"] = t
     print("Übrig:", rest, "Heute:", t["suchen"], "von", t["limit"])
     if rest < 2:
