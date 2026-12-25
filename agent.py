@@ -9,7 +9,13 @@ TOPIC = os.environ["NTFY_TOPIC"]      # dein geheimer ntfy-Kanalname
 ZENTREN = {"TFS": ("Los Cristianos", 28.052, -16.717), "LPA": ("Las Palmas", 28.135, -15.436),
            "FUE": ("Corralejo", 28.730, -13.867), "ACE": ("Puerto del Carmen", 28.921, -13.664),
            "HRG": ("Hurghada Sekalla", 27.229, 33.843), "SSH": ("Naama Bay", 27.912, 34.329),
-           "RMF": ("Marsa Alam Stadt", 25.069, 34.900), "AGA": ("Agadir Zentrum", 30.420, -9.598)}
+           "RMF": ("Marsa Alam Stadt", 25.069, 34.900), "AGA": ("Agadir Zentrum", 30.420, -9.598),
+           "SPC": ("Santa Cruz de La Palma", 28.683, -17.765), "RAK": ("Marrakesch Medina", 31.626, -7.989),
+           "FNC": ("Funchal", 32.649, -16.908), "SID": ("Santa Maria, Sal", 16.599, -22.905),
+           "BVC": ("Sal Rei", 16.176, -22.917), "DXB": ("Dubai Marina", 25.080, 55.140),
+           "AUH": ("Abu Dhabi Zentrum", 24.487, 54.357), "PMI": ("Palma de Mallorca", 39.570, 2.650),
+           "HER": ("Heraklion", 35.339, 25.133), "RHO": ("Rhodos Stadt", 36.444, 28.224),
+           "AYT": ("Antalya Zentrum", 36.886, 30.704)}
 MAX_KM = 3               # höchstens so weit vom Zentrum (Luftlinie)
 MIN_NOTE = 4.2           # Google-Bewertung von 5
 MIN_BEWERTUNGEN = 200    # so viele Gäste müssen bewertet haben
