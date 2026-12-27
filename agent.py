@@ -1,4 +1,4 @@
-# Sonnen-Agent: prüft pro Durchlauf EIN Ziel mit EINEM Termin (spart Gratis-Suchen).
+# Sonnen-Agent: prüft pro Durchlauf ein oder mehrere Ziele mit je einem Termin.
 # Die Kontingent-Automatik verteilt die restlichen Gratis-Suchen auf den Monat.
 import json, math, os, datetime as dt, urllib.parse, urllib.request
 
@@ -55,6 +55,7 @@ def push(titel, text, link=None):
 
 ERNEUERUNGSTAG = 24   # nur Notlösung, falls SerpApi kein Datum nennt
 LAEUFE_PRO_TAG = 8    # passt zum Zeitplan in suche.yml
+MAX_PRO_LAUF = 6      # so viele Ziele höchstens in einem Durchlauf
 
 def konto():
     """Fragt das Restkontingent ab (kostet keine Suche)."""
@@ -79,9 +80,10 @@ def darf_suchen(stand):
     jetzt = dt.datetime.now(dt.timezone.utc)
     heute = jetzt.date()
     t = stand.get("heute", {})
-    if t.get("datum") != str(heute):   # neuer Tag: Tagesbudget neu berechnen
-        t = {"datum": str(heute), "suchen": 0,
-             "limit": max(1, rest // (2 * tage_bis_erneuerung(info, heute)))}   # Hälfte für Umrah Enterprises
+    if t.get("datum") != str(heute):   # neuer Tag: Zähler auf null
+        t = {"datum": str(heute), "suchen": 0}
+    # Tagesbudget: alle restlichen Gratis-Suchen gleichmäßig auf die Tage verteilen
+    t["limit"] = max(1, (rest + t["suchen"]) // tage_bis_erneuerung(info, heute))
     stand["heute"] = t
     print("Übrig:", rest, "Heute:", t["suchen"], "von", t["limit"])
     if rest < 2:
@@ -97,28 +99,8 @@ def speichern(stand):
     with open("deals.json", "w", encoding="utf-8") as f:
         json.dump(stand, f, ensure_ascii=False, indent=1)
 
-def main():
-    if os.environ.get("TEST") == "true":   # nur Test-Nachricht, kostet keine Suche
-        push("Sonnen-Agent", "Test erfolgreich. Push funktioniert!")
-        return
-    with open("config.json", encoding="utf-8") as f:
-        c = json.load(f)
-    try:
-        with open("deals.json", encoding="utf-8") as f:
-            stand = json.load(f)
-    except FileNotFoundError:
-        stand = {"deals": []}
-
-    # Alte Funde ohne die neuen Hotel-Filter verwerfen
-    stand["deals"] = [x for x in stand["deals"] if "bewertungen" in x]
-    if stand.get("bester", {}).get("filter") != 2:
-        stand.pop("bester", None)
-
-    if not darf_suchen(stand):
-        print("Dieser Durchlauf spart das Kontingent.")
-        speichern(stand)
-        return
-
+def ein_ziel_pruefen(c, stand):
+    """Prüft ein Ziel mit einem Termin: erst Flug, dann Hotel."""
     # Reihum Ziel, Termin und Dauer wählen
     # Eigener Zähler: übersprungene Läufe lassen so kein Ziel aus
     nr = stand.get("nr", int(os.environ.get("GITHUB_RUN_NUMBER", "0")))
@@ -188,6 +170,30 @@ def main():
     if stand.get("bester") and stand["bester"]["hin"] <= str(dt.date.today()):
         del stand["bester"]
     stand["geprueft"] = dt.datetime.now(dt.timezone.utc).isoformat()
+
+def main():
+    if os.environ.get("TEST") == "true":   # nur Test-Nachricht, kostet keine Suche
+        push("Sonnen-Agent", "Test erfolgreich. Push funktioniert!")
+        return
+    with open("config.json", encoding="utf-8") as f:
+        c = json.load(f)
+    try:
+        with open("deals.json", encoding="utf-8") as f:
+            stand = json.load(f)
+    except FileNotFoundError:
+        stand = {"deals": []}
+
+    # Alte Funde ohne die neuen Hotel-Filter verwerfen
+    stand["deals"] = [x for x in stand["deals"] if "bewertungen" in x]
+    if stand.get("bester", {}).get("filter") != 2:
+        stand.pop("bester", None)
+
+    # Verpasste Suchen nachholen: GitHub lässt manchmal Durchläufe aus
+    for runde in range(MAX_PRO_LAUF):
+        if not darf_suchen(stand):
+            print("Genug gesucht für jetzt, der Rest wird aufgespart.")
+            break
+        ein_ziel_pruefen(c, stand)
     speichern(stand)
 
 if __name__ == "__main__":
