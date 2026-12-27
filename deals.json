@@ -1,65 +1,1152 @@
 {
  "deals": [
   {
-   "id": "HRG-2027-02-09-2027-02-14",
+   "id": "HRG-2027-03-12-2027-03-17",
    "ort": "Hurghada",
-   "hin": "2027-02-09",
-   "zurueck": "2027-02-14",
-   "preis": 598,
-   "flug": 398,
+   "hin": "2027-03-12",
+   "zurueck": "2027-03-17",
+   "preis": 406,
+   "flug": 122,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 214,
    "airline": "easyJet",
-   "abflug": "07:30",
+   "abflug": "12:05",
    "hotel": "Redcon Suits",
    "note": 4.6,
    "bewertungen": 1084,
    "km": 1.8,
-   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAyLTA5KABAB0gWUAdYFmoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAyLTE0KABAB0gWUAdYFmoHCAESA0hSR3IHCAESA0JFUkABSAFwAZgBAQ&tfu=EgIIAQ",
-   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-02-09&checkout=2027-02-14&group_adults=1",
-   "gefunden": "2026-12-26",
-   "filter": 2
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEyKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-12&checkout=2027-03-17&group_adults=1",
+   "gefunden": "2026-12-27",
+   "filter": 3
   },
   {
-   "id": "FUE-2027-02-25-2027-03-02",
-   "ort": "Fuerteventura",
-   "hin": "2027-02-25",
-   "zurueck": "2027-03-02",
-   "preis": 568,
-   "flug": 275,
+   "id": "HRG-2027-03-11-2027-03-16",
+   "ort": "Hurghada",
+   "hin": "2027-03-11",
+   "zurueck": "2027-03-16",
+   "preis": 418,
+   "flug": 153,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 195,
    "airline": "easyJet",
-   "abflug": "07:15",
-   "hotel": "Surf Riders Fuerteventura",
-   "note": 4.4,
-   "bewertungen": 267,
-   "km": 0.3,
-   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAyLTI1KABAB0gWUAdYFmoHCAESA0JFUnIHCAESA0ZVRRooEgoyMDI3LTAzLTAyKABAB0gWUAdYFmoHCAESA0ZVRXIHCAESA0JFUkABSAFwAZgBAQ&tfu=EgIIAQ",
-   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Surf+Riders+Fuerteventura+Fuerteventura&checkin=2027-02-25&checkout=2027-03-02&group_adults=1",
+   "abflug": "08:45",
+   "hotel": "Lilly Apartments Agency",
+   "note": 4.5,
+   "bewertungen": 592,
+   "km": 2.0,
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTExKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE2KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Lilly+Apartments+Agency+Hurghada&checkin=2027-03-11&checkout=2027-03-16&group_adults=1",
    "gefunden": "2026-12-27",
-   "filter": 2
+   "filter": 3
+  },
+  {
+   "id": "HRG-2027-03-17-2027-03-22",
+   "ort": "Hurghada",
+   "hin": "2027-03-17",
+   "zurueck": "2027-03-22",
+   "preis": 437,
+   "flug": 167,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 200,
+   "airline": "easyJet",
+   "abflug": "07:00",
+   "hotel": "Redcon Suits",
+   "note": 4.6,
+   "bewertungen": 1084,
+   "km": 1.8,
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTIyKABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-17&checkout=2027-03-22&group_adults=1",
+   "gefunden": "2026-12-27",
+   "filter": 3
   }
  ],
- "geprueft": "2026-12-27T13:17:49.995463+00:00",
+ "geprueft": "2026-12-27T13:26:12.476625+00:00",
  "heute": {
   "datum": "2026-12-27",
-  "suchen": 6,
+  "suchen": 30,
   "limit": 8
  },
  "nr": 18,
+ "kalender": {
+  "TFS-6": {
+   "am": "2026-12-27",
+   "ort": "Teneriffa",
+   "tage": 6,
+   "anzahl": 65,
+   "billigste": [
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-16",
+     "preis": 174
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-09",
+     "preis": 189
+    },
+    {
+     "hin": "2027-03-18",
+     "zurueck": "2027-03-23",
+     "preis": 191
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-15",
+     "preis": 194
+    },
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-22",
+     "preis": 199
+    },
+    {
+     "hin": "2027-03-12",
+     "zurueck": "2027-03-17",
+     "preis": 200
+    },
+    {
+     "hin": "2027-03-03",
+     "zurueck": "2027-03-08",
+     "preis": 202
+    },
+    {
+     "hin": "2027-01-21",
+     "zurueck": "2027-01-26",
+     "preis": 204
+    },
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-21",
+     "preis": 204
+    },
+    {
+     "hin": "2027-03-14",
+     "zurueck": "2027-03-19",
+     "preis": 212
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-01-31",
+     "preis": 220
+    },
+    {
+     "hin": "2027-02-05",
+     "zurueck": "2027-02-10",
+     "preis": 220
+    },
+    {
+     "hin": "2027-01-20",
+     "zurueck": "2027-01-25",
+     "preis": 222
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-14",
+     "preis": 223
+    },
+    {
+     "hin": "2027-02-25",
+     "zurueck": "2027-03-02",
+     "preis": 224
+    }
+   ]
+  },
+  "LPA-6": {
+   "am": "2026-12-27",
+   "ort": "Gran Canaria",
+   "tage": 6,
+   "anzahl": 33,
+   "billigste": [
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-22",
+     "preis": 203
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-15",
+     "preis": 244
+    },
+    {
+     "hin": "2027-04-18",
+     "zurueck": "2027-04-23",
+     "preis": 260
+    },
+    {
+     "hin": "2027-04-23",
+     "zurueck": "2027-04-28",
+     "preis": 260
+    },
+    {
+     "hin": "2027-03-02",
+     "zurueck": "2027-03-07",
+     "preis": 266
+    },
+    {
+     "hin": "2027-01-17",
+     "zurueck": "2027-01-22",
+     "preis": 268
+    },
+    {
+     "hin": "2027-04-25",
+     "zurueck": "2027-04-30",
+     "preis": 280
+    },
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-21",
+     "preis": 282
+    },
+    {
+     "hin": "2027-04-09",
+     "zurueck": "2027-04-14",
+     "preis": 282
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-14",
+     "preis": 288
+    },
+    {
+     "hin": "2027-04-16",
+     "zurueck": "2027-04-21",
+     "preis": 297
+    },
+    {
+     "hin": "2027-01-24",
+     "zurueck": "2027-01-29",
+     "preis": 300
+    },
+    {
+     "hin": "2027-03-14",
+     "zurueck": "2027-03-19",
+     "preis": 316
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-01-31",
+     "preis": 340
+    },
+    {
+     "hin": "2027-02-28",
+     "zurueck": "2027-03-05",
+     "preis": 340
+    }
+   ]
+  },
+  "FUE-6": {
+   "am": "2026-12-27",
+   "ort": "Fuerteventura",
+   "tage": 6,
+   "anzahl": 24,
+   "billigste": [
+    {
+     "hin": "2027-02-27",
+     "zurueck": "2027-03-04",
+     "preis": 193
+    },
+    {
+     "hin": "2027-03-13",
+     "zurueck": "2027-03-18",
+     "preis": 237
+    },
+    {
+     "hin": "2027-03-01",
+     "zurueck": "2027-03-06",
+     "preis": 267
+    },
+    {
+     "hin": "2027-01-23",
+     "zurueck": "2027-01-28",
+     "preis": 268
+    },
+    {
+     "hin": "2027-01-09",
+     "zurueck": "2027-01-14",
+     "preis": 270
+    },
+    {
+     "hin": "2027-04-17",
+     "zurueck": "2027-04-22",
+     "preis": 284
+    },
+    {
+     "hin": "2027-01-16",
+     "zurueck": "2027-01-21",
+     "preis": 294
+    },
+    {
+     "hin": "2027-04-03",
+     "zurueck": "2027-04-08",
+     "preis": 296
+    },
+    {
+     "hin": "2027-04-10",
+     "zurueck": "2027-04-15",
+     "preis": 298
+    },
+    {
+     "hin": "2027-03-06",
+     "zurueck": "2027-03-11",
+     "preis": 304
+    },
+    {
+     "hin": "2027-03-08",
+     "zurueck": "2027-03-13",
+     "preis": 330
+    },
+    {
+     "hin": "2027-02-22",
+     "zurueck": "2027-02-27",
+     "preis": 352
+    },
+    {
+     "hin": "2027-02-20",
+     "zurueck": "2027-02-25",
+     "preis": 354
+    },
+    {
+     "hin": "2027-03-15",
+     "zurueck": "2027-03-20",
+     "preis": 360
+    },
+    {
+     "hin": "2027-02-06",
+     "zurueck": "2027-02-11",
+     "preis": 375
+    }
+   ]
+  },
+  "HRG-6": {
+   "am": "2026-12-27",
+   "ort": "Hurghada",
+   "tage": 6,
+   "anzahl": 172,
+   "billigste": [
+    {
+     "hin": "2027-03-12",
+     "zurueck": "2027-03-17",
+     "preis": 122
+    },
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-16",
+     "preis": 153
+    },
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-22",
+     "preis": 167
+    },
+    {
+     "hin": "2027-03-13",
+     "zurueck": "2027-03-18",
+     "preis": 170
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-15",
+     "preis": 175
+    },
+    {
+     "hin": "2027-03-03",
+     "zurueck": "2027-03-08",
+     "preis": 191
+    },
+    {
+     "hin": "2027-01-12",
+     "zurueck": "2027-01-17",
+     "preis": 196
+    },
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-21",
+     "preis": 201
+    },
+    {
+     "hin": "2027-02-04",
+     "zurueck": "2027-02-09",
+     "preis": 203
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-14",
+     "preis": 204
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-01-31",
+     "preis": 205
+    },
+    {
+     "hin": "2027-03-02",
+     "zurueck": "2027-03-07",
+     "preis": 205
+    },
+    {
+     "hin": "2027-01-16",
+     "zurueck": "2027-01-21",
+     "preis": 207
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-09",
+     "preis": 211
+    },
+    {
+     "hin": "2027-02-26",
+     "zurueck": "2027-03-03",
+     "preis": 216
+    }
+   ]
+  },
+  "AGA-6": {
+   "am": "2026-12-27",
+   "ort": "Agadir",
+   "tage": 6,
+   "anzahl": 0,
+   "billigste": []
+  },
+  "TFS-7": {
+   "am": "2026-12-27",
+   "ort": "Teneriffa",
+   "tage": 7,
+   "anzahl": 64,
+   "billigste": [
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-23",
+     "preis": 159
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-16",
+     "preis": 165
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-10",
+     "preis": 172
+    },
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-22",
+     "preis": 185
+    },
+    {
+     "hin": "2027-01-27",
+     "zurueck": "2027-02-02",
+     "preis": 187
+    },
+    {
+     "hin": "2027-02-03",
+     "zurueck": "2027-02-09",
+     "preis": 187
+    },
+    {
+     "hin": "2027-03-03",
+     "zurueck": "2027-03-09",
+     "preis": 187
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-15",
+     "preis": 194
+    },
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-17",
+     "preis": 195
+    },
+    {
+     "hin": "2027-01-14",
+     "zurueck": "2027-01-20",
+     "preis": 201
+    },
+    {
+     "hin": "2027-01-20",
+     "zurueck": "2027-01-26",
+     "preis": 201
+    },
+    {
+     "hin": "2027-03-18",
+     "zurueck": "2027-03-24",
+     "preis": 206
+    },
+    {
+     "hin": "2027-02-25",
+     "zurueck": "2027-03-03",
+     "preis": 211
+    },
+    {
+     "hin": "2027-02-24",
+     "zurueck": "2027-03-02",
+     "preis": 212
+    },
+    {
+     "hin": "2027-01-07",
+     "zurueck": "2027-01-13",
+     "preis": 217
+    }
+   ]
+  },
+  "LPA-7": {
+   "am": "2026-12-27",
+   "ort": "Gran Canaria",
+   "tage": 7,
+   "anzahl": 35,
+   "billigste": [
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-22",
+     "preis": 195
+    },
+    {
+     "hin": "2027-03-02",
+     "zurueck": "2027-03-08",
+     "preis": 227
+    },
+    {
+     "hin": "2027-03-12",
+     "zurueck": "2027-03-18",
+     "preis": 240
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-15",
+     "preis": 242
+    },
+    {
+     "hin": "2027-03-01",
+     "zurueck": "2027-03-07",
+     "preis": 275
+    },
+    {
+     "hin": "2027-03-15",
+     "zurueck": "2027-03-21",
+     "preis": 277
+    },
+    {
+     "hin": "2027-01-25",
+     "zurueck": "2027-01-31",
+     "preis": 282
+    },
+    {
+     "hin": "2027-03-08",
+     "zurueck": "2027-03-14",
+     "preis": 295
+    },
+    {
+     "hin": "2027-01-08",
+     "zurueck": "2027-01-14",
+     "preis": 300
+    },
+    {
+     "hin": "2027-01-18",
+     "zurueck": "2027-01-24",
+     "preis": 332
+    },
+    {
+     "hin": "2027-01-12",
+     "zurueck": "2027-01-18",
+     "preis": 334
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-02-01",
+     "preis": 336
+    },
+    {
+     "hin": "2027-01-11",
+     "zurueck": "2027-01-17",
+     "preis": 341
+    },
+    {
+     "hin": "2027-02-23",
+     "zurueck": "2027-03-01",
+     "preis": 349
+    },
+    {
+     "hin": "2027-01-05",
+     "zurueck": "2027-01-11",
+     "preis": 351
+    }
+   ]
+  },
+  "FUE-7": {
+   "am": "2026-12-27",
+   "ort": "Fuerteventura",
+   "tage": 7,
+   "anzahl": 4,
+   "billigste": [
+    {
+     "hin": "2027-01-10",
+     "zurueck": "2027-01-16",
+     "preis": 226
+    },
+    {
+     "hin": "2027-01-17",
+     "zurueck": "2027-01-23",
+     "preis": 271
+    },
+    {
+     "hin": "2027-01-24",
+     "zurueck": "2027-01-30",
+     "preis": 334
+    },
+    {
+     "hin": "2027-01-31",
+     "zurueck": "2027-02-06",
+     "preis": 591
+    }
+   ]
+  },
+  "HRG-7": {
+   "am": "2026-12-27",
+   "ort": "Hurghada",
+   "tage": 7,
+   "anzahl": 163,
+   "billigste": [
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-17",
+     "preis": 129
+    },
+    {
+     "hin": "2027-03-12",
+     "zurueck": "2027-03-18",
+     "preis": 144
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-16",
+     "preis": 159
+    },
+    {
+     "hin": "2027-03-05",
+     "zurueck": "2027-03-11",
+     "preis": 168
+    },
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-22",
+     "preis": 168
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-15",
+     "preis": 184
+    },
+    {
+     "hin": "2027-03-02",
+     "zurueck": "2027-03-08",
+     "preis": 195
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-02-01",
+     "preis": 200
+    },
+    {
+     "hin": "2027-02-26",
+     "zurueck": "2027-03-04",
+     "preis": 200
+    },
+    {
+     "hin": "2027-02-25",
+     "zurueck": "2027-03-03",
+     "preis": 202
+    },
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-23",
+     "preis": 206
+    },
+    {
+     "hin": "2027-03-01",
+     "zurueck": "2027-03-07",
+     "preis": 209
+    },
+    {
+     "hin": "2027-03-03",
+     "zurueck": "2027-03-09",
+     "preis": 210
+    },
+    {
+     "hin": "2027-01-25",
+     "zurueck": "2027-01-31",
+     "preis": 214
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-10",
+     "preis": 217
+    }
+   ]
+  },
+  "AGA-7": {
+   "am": "2026-12-27",
+   "ort": "Agadir",
+   "tage": 7,
+   "anzahl": 0,
+   "billigste": []
+  },
+  "TFS-8": {
+   "am": "2026-12-27",
+   "ort": "Teneriffa",
+   "tage": 8,
+   "anzahl": 65,
+   "billigste": [
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-23",
+     "preis": 145
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-16",
+     "preis": 165
+    },
+    {
+     "hin": "2027-03-03",
+     "zurueck": "2027-03-10",
+     "preis": 170
+    },
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-24",
+     "preis": 174
+    },
+    {
+     "hin": "2027-01-27",
+     "zurueck": "2027-02-03",
+     "preis": 175
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-17",
+     "preis": 186
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-02-02",
+     "preis": 187
+    },
+    {
+     "hin": "2027-03-12",
+     "zurueck": "2027-03-19",
+     "preis": 189
+    },
+    {
+     "hin": "2027-02-03",
+     "zurueck": "2027-02-10",
+     "preis": 190
+    },
+    {
+     "hin": "2027-02-24",
+     "zurueck": "2027-03-03",
+     "preis": 199
+    },
+    {
+     "hin": "2027-01-06",
+     "zurueck": "2027-01-13",
+     "preis": 201
+    },
+    {
+     "hin": "2027-01-13",
+     "zurueck": "2027-01-20",
+     "preis": 206
+    },
+    {
+     "hin": "2027-03-02",
+     "zurueck": "2027-03-09",
+     "preis": 206
+    },
+    {
+     "hin": "2027-02-23",
+     "zurueck": "2027-03-02",
+     "preis": 220
+    },
+    {
+     "hin": "2027-01-20",
+     "zurueck": "2027-01-27",
+     "preis": 226
+    }
+   ]
+  },
+  "LPA-8": {
+   "am": "2026-12-27",
+   "ort": "Gran Canaria",
+   "tage": 8,
+   "anzahl": 69,
+   "billigste": [
+    {
+     "hin": "2027-03-15",
+     "zurueck": "2027-03-22",
+     "preis": 191
+    },
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-18",
+     "preis": 219
+    },
+    {
+     "hin": "2027-04-02",
+     "zurueck": "2027-04-09",
+     "preis": 220
+    },
+    {
+     "hin": "2027-03-01",
+     "zurueck": "2027-03-08",
+     "preis": 236
+    },
+    {
+     "hin": "2027-04-25",
+     "zurueck": "2027-05-02",
+     "preis": 240
+    },
+    {
+     "hin": "2027-03-08",
+     "zurueck": "2027-03-15",
+     "preis": 249
+    },
+    {
+     "hin": "2027-06-09",
+     "zurueck": "2027-06-16",
+     "preis": 251
+    },
+    {
+     "hin": "2027-04-28",
+     "zurueck": "2027-05-05",
+     "preis": 256
+    },
+    {
+     "hin": "2027-04-09",
+     "zurueck": "2027-04-16",
+     "preis": 260
+    },
+    {
+     "hin": "2027-04-16",
+     "zurueck": "2027-04-23",
+     "preis": 260
+    },
+    {
+     "hin": "2027-04-18",
+     "zurueck": "2027-04-25",
+     "preis": 260
+    },
+    {
+     "hin": "2027-06-16",
+     "zurueck": "2027-06-23",
+     "preis": 274
+    },
+    {
+     "hin": "2027-04-23",
+     "zurueck": "2027-04-30",
+     "preis": 280
+    },
+    {
+     "hin": "2027-04-07",
+     "zurueck": "2027-04-14",
+     "preis": 283
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-11",
+     "preis": 292
+    }
+   ]
+  },
+  "FUE-8": {
+   "am": "2026-12-27",
+   "ort": "Fuerteventura",
+   "tage": 8,
+   "anzahl": 27,
+   "billigste": [
+    {
+     "hin": "2027-01-09",
+     "zurueck": "2027-01-16",
+     "preis": 173
+    },
+    {
+     "hin": "2027-02-25",
+     "zurueck": "2027-03-04",
+     "preis": 188
+    },
+    {
+     "hin": "2027-01-28",
+     "zurueck": "2027-02-04",
+     "preis": 221
+    },
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-18",
+     "preis": 227
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-11",
+     "preis": 247
+    },
+    {
+     "hin": "2027-01-16",
+     "zurueck": "2027-01-23",
+     "preis": 250
+    },
+    {
+     "hin": "2027-03-18",
+     "zurueck": "2027-03-25",
+     "preis": 251
+    },
+    {
+     "hin": "2027-03-13",
+     "zurueck": "2027-03-20",
+     "preis": 254
+    },
+    {
+     "hin": "2027-02-27",
+     "zurueck": "2027-03-06",
+     "preis": 260
+    },
+    {
+     "hin": "2027-02-04",
+     "zurueck": "2027-02-11",
+     "preis": 268
+    },
+    {
+     "hin": "2027-01-07",
+     "zurueck": "2027-01-14",
+     "preis": 270
+    },
+    {
+     "hin": "2027-01-21",
+     "zurueck": "2027-01-28",
+     "preis": 284
+    },
+    {
+     "hin": "2027-01-23",
+     "zurueck": "2027-01-30",
+     "preis": 286
+    },
+    {
+     "hin": "2027-02-20",
+     "zurueck": "2027-02-27",
+     "preis": 316
+    },
+    {
+     "hin": "2027-02-18",
+     "zurueck": "2027-02-25",
+     "preis": 320
+    }
+   ]
+  },
+  "HRG-8": {
+   "am": "2026-12-27",
+   "ort": "Hurghada",
+   "tage": 8,
+   "anzahl": 173,
+   "billigste": [
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-17",
+     "preis": 135
+    },
+    {
+     "hin": "2027-03-11",
+     "zurueck": "2027-03-18",
+     "preis": 151
+    },
+    {
+     "hin": "2027-03-04",
+     "zurueck": "2027-03-11",
+     "preis": 168
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-16",
+     "preis": 168
+    },
+    {
+     "hin": "2027-01-10",
+     "zurueck": "2027-01-17",
+     "preis": 175
+    },
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-24",
+     "preis": 184
+    },
+    {
+     "hin": "2027-02-25",
+     "zurueck": "2027-03-04",
+     "preis": 186
+    },
+    {
+     "hin": "2027-03-07",
+     "zurueck": "2027-03-14",
+     "preis": 197
+    },
+    {
+     "hin": "2027-03-15",
+     "zurueck": "2027-03-22",
+     "preis": 197
+    },
+    {
+     "hin": "2027-03-14",
+     "zurueck": "2027-03-21",
+     "preis": 198
+    },
+    {
+     "hin": "2027-03-01",
+     "zurueck": "2027-03-08",
+     "preis": 200
+    },
+    {
+     "hin": "2027-01-26",
+     "zurueck": "2027-02-02",
+     "preis": 205
+    },
+    {
+     "hin": "2027-01-14",
+     "zurueck": "2027-01-21",
+     "preis": 207
+    },
+    {
+     "hin": "2027-03-12",
+     "zurueck": "2027-03-19",
+     "preis": 207
+    },
+    {
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-23",
+     "preis": 207
+    }
+   ]
+  },
+  "AGA-8": {
+   "am": "2026-12-27",
+   "ort": "Agadir",
+   "tage": 8,
+   "anzahl": 19,
+   "billigste": [
+    {
+     "hin": "2027-03-03",
+     "zurueck": "2027-03-10",
+     "preis": 125
+    },
+    {
+     "hin": "2027-02-24",
+     "zurueck": "2027-03-03",
+     "preis": 135
+    },
+    {
+     "hin": "2027-02-28",
+     "zurueck": "2027-03-07",
+     "preis": 181
+    },
+    {
+     "hin": "2027-03-17",
+     "zurueck": "2027-03-24",
+     "preis": 189
+    },
+    {
+     "hin": "2027-01-27",
+     "zurueck": "2027-02-03",
+     "preis": 193
+    },
+    {
+     "hin": "2027-03-14",
+     "zurueck": "2027-03-21",
+     "preis": 203
+    },
+    {
+     "hin": "2027-02-10",
+     "zurueck": "2027-02-17",
+     "preis": 211
+    },
+    {
+     "hin": "2027-03-10",
+     "zurueck": "2027-03-17",
+     "preis": 216
+    },
+    {
+     "hin": "2027-02-17",
+     "zurueck": "2027-02-24",
+     "preis": 231
+    },
+    {
+     "hin": "2027-02-21",
+     "zurueck": "2027-02-28",
+     "preis": 232
+    },
+    {
+     "hin": "2027-01-17",
+     "zurueck": "2027-01-24",
+     "preis": 237
+    },
+    {
+     "hin": "2027-02-03",
+     "zurueck": "2027-02-10",
+     "preis": 260
+    },
+    {
+     "hin": "2027-01-10",
+     "zurueck": "2027-01-17",
+     "preis": 283
+    },
+    {
+     "hin": "2027-03-07",
+     "zurueck": "2027-03-14",
+     "preis": 292
+    },
+    {
+     "hin": "2027-02-14",
+     "zurueck": "2027-02-21",
+     "preis": 311
+    }
+   ]
+  }
+ },
+ "hotelpreise": {
+  "HRG": 40
+ },
+ "geprueft_termine": {
+  "HRG-2027-03-12-2027-03-17": {
+   "am": "2026-12-27",
+   "kalender": 122
+  },
+  "HRG-2027-03-11-2027-03-16": {
+   "am": "2026-12-27",
+   "kalender": 153
+  },
+  "HRG-2027-03-17-2027-03-22": {
+   "am": "2026-12-27",
+   "kalender": 167
+  }
+ },
  "bester": {
-  "id": "FUE-2027-02-25-2027-03-02",
-  "ort": "Fuerteventura",
-  "hin": "2027-02-25",
-  "zurueck": "2027-03-02",
-  "preis": 568,
-  "flug": 275,
+  "id": "HRG-2027-03-12-2027-03-17",
+  "ort": "Hurghada",
+  "hin": "2027-03-12",
+  "zurueck": "2027-03-17",
+  "preis": 406,
+  "flug": 122,
+  "gepaeck": 70,
+  "gepaeck_geschaetzt": true,
+  "hotelpreis": 214,
   "airline": "easyJet",
-  "abflug": "07:15",
-  "hotel": "Surf Riders Fuerteventura",
-  "note": 4.4,
-  "bewertungen": 267,
-  "km": 0.3,
-  "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAyLTI1KABAB0gWUAdYFmoHCAESA0JFUnIHCAESA0ZVRRooEgoyMDI3LTAzLTAyKABAB0gWUAdYFmoHCAESA0ZVRXIHCAESA0JFUkABSAFwAZgBAQ&tfu=EgIIAQ",
-  "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Surf+Riders+Fuerteventura+Fuerteventura&checkin=2027-02-25&checkout=2027-03-02&group_adults=1",
+  "abflug": "12:05",
+  "hotel": "Redcon Suits",
+  "note": 4.6,
+  "bewertungen": 1084,
+  "km": 1.8,
+  "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEyKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+  "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-12&checkout=2027-03-17&group_adults=1",
   "gefunden": "2026-12-27",
-  "filter": 2
+  "filter": 3
  }
 }
