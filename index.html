@@ -26,6 +26,10 @@
 <p id="status">Lade Angebote …</p>
 <div id="liste"></div>
 <div id="bester"></div>
+<details id="flugtage" hidden>
+  <summary>Billigste Flugtage je Ziel</summary>
+  <p><small>Nur der Flug, ohne Gepäck und Hotel. Jeder Tag der nächsten 6 Monate wird verglichen.</small></p>
+</details>
 <details>
   <summary>Suche ändern</summary>
   <div id="ziele"></div>
@@ -67,7 +71,10 @@ fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => 
       return;
     }
     el('p', `Direktflug ${x.airline}${x.abflug ? ', Hinflug ' + x.abflug + ' Uhr' : ''}: ${x.flug} €`, k);
-    el('p', `${x.hotel}: ${x.note} von 5 (${x.bewertungen} Bewertungen)` +
+    if (x.gepaeck != null)
+      el('p', 'Handgepäck-Koffer hin und zurück: ' + (x.gepaeck_geschaetzt ? `etwa ${x.gepaeck} € (geschätzt)`
+        : x.gepaeck ? x.gepaeck + ' €' : 'laut Google ohne Aufpreis'), k);
+    el('p', `${x.hotel}${x.hotelpreis ? ': ' + x.hotelpreis + ' €' : ''}, ${x.note} von 5 (${x.bewertungen} Bewertungen)` +
       (x.km != null ? `, ${x.km} km zum Zentrum` : ''), k);
     [['✈️ Zum Flug', x.flug_link], ['🏨 Zum Hotel', x.hotel_link]].forEach(([text, link]) => {
       const a = el('a', text, k);
@@ -79,6 +86,24 @@ fetch(quelle).then(r => { if (!r.ok) throw 0; return r.json(); }).then(daten => 
   const b = daten.bester;
   if (b && !daten.deals.some(x => x.id === b.id))
     karte(b, 'Günstigster Fund, Stand ' + datum(b.gefunden), document.getElementById('bester'));
+
+  // Billigste Flugtage: die 3 günstigsten Termine je Ziel aus allen Kalendern
+  const orte = {};
+  Object.values(daten.kalender || {}).forEach(k =>
+    (orte[k.ort] ||= []).push(...k.billigste.map(t => ({...t, tage: k.tage}))));
+  const box = document.getElementById('flugtage');
+  box.hidden = !Object.keys(orte).length;
+  Object.entries(orte).map(([ort, t]) => [ort, t.sort((a, b) => a.preis - b.preis).slice(0, 3)])
+    .sort((a, b) => (a[1][0]?.preis ?? 1e9) - (b[1][0]?.preis ?? 1e9))
+    .forEach(([ort, termine]) => {
+      const zeile = el('p', '', box);
+      el('strong', ort, zeile);
+      if (!termine.length) zeile.append(': kein passender Direktflug');
+      termine.forEach(t => {
+        el('br', '', zeile);
+        zeile.append(`${datum(t.hin)} bis ${datum(t.zurueck)} (${t.tage} Tage): ${t.preis} €`);
+      });
+    });
 }).catch(() => {
   document.getElementById('status').textContent = 'Noch keine Daten. Starte die Suche einmal in GitHub unter "Actions".';
 });
