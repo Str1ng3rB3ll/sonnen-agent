@@ -62,15 +62,36 @@
    "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-17&checkout=2027-03-22&group_adults=1",
    "gefunden": "2026-12-27",
    "filter": 3
+  },
+  {
+   "id": "HRG-2027-03-11-2027-03-17",
+   "ort": "Hurghada",
+   "hin": "2027-03-11",
+   "zurueck": "2027-03-17",
+   "preis": 470,
+   "flug": 135,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 265,
+   "airline": "easyJet",
+   "abflug": "08:45",
+   "hotel": "Redcon Suits",
+   "note": 4.6,
+   "bewertungen": 1084,
+   "km": 1.8,
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTExKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-11&checkout=2027-03-17&group_adults=1",
+   "gefunden": "2026-12-28",
+   "filter": 3
   }
  ],
- "geprueft": "2026-12-27T13:26:12.476625+00:00",
+ "geprueft": "2026-12-28T06:52:18.363072+00:00",
  "heute": {
-  "datum": "2026-12-27",
-  "suchen": 30,
-  "limit": 8
+  "datum": "2026-12-28",
+  "suchen": 3,
+  "limit": 7
  },
- "nr": 18,
+ "nr": 19,
  "kalender": {
   "TFS-6": {
    "am": "2026-12-27",
@@ -1112,7 +1133,7 @@
   }
  },
  "hotelpreise": {
-  "HRG": 40
+  "HRG": 44
  },
  "geprueft_termine": {
   "HRG-2027-03-12-2027-03-17": {
@@ -1126,6 +1147,10 @@
   "HRG-2027-03-17-2027-03-22": {
    "am": "2026-12-27",
    "kalender": 167
+  },
+  "HRG-2027-03-11-2027-03-17": {
+   "am": "2026-12-28",
+   "kalender": 129
   }
  },
  "bester": {
