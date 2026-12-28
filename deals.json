@@ -43,6 +43,27 @@
    "filter": 3
   },
   {
+   "id": "HRG-2027-03-13-2027-03-18",
+   "ort": "Hurghada",
+   "hin": "2027-03-13",
+   "zurueck": "2027-03-18",
+   "preis": 435,
+   "flug": 172,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 193,
+   "airline": "easyJet",
+   "abflug": "12:35",
+   "hotel": "Lilly Apartments Agency",
+   "note": 4.5,
+   "bewertungen": 592,
+   "km": 2.0,
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEzKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE4KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Lilly+Apartments+Agency+Hurghada&checkin=2027-03-13&checkout=2027-03-18&group_adults=1",
+   "gefunden": "2026-12-28",
+   "filter": 3
+  },
+  {
    "id": "HRG-2027-03-17-2027-03-22",
    "ort": "Hurghada",
    "hin": "2027-03-17",
@@ -83,15 +104,36 @@
    "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-11&checkout=2027-03-17&group_adults=1",
    "gefunden": "2026-12-28",
    "filter": 3
+  },
+  {
+   "id": "HRG-2027-03-10-2027-03-15",
+   "ort": "Hurghada",
+   "hin": "2027-03-10",
+   "zurueck": "2027-03-15",
+   "preis": 495,
+   "flug": 175,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 250,
+   "airline": "easyJet",
+   "abflug": "07:00",
+   "hotel": "Lilly Apartments Agency",
+   "note": 4.5,
+   "bewertungen": 592,
+   "km": 2.0,
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEwKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE1KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Lilly+Apartments+Agency+Hurghada&checkin=2027-03-10&checkout=2027-03-15&group_adults=1",
+   "gefunden": "2026-12-28",
+   "filter": 3
   }
  ],
- "geprueft": "2026-12-28T06:52:18.363072+00:00",
+ "geprueft": "2026-12-28T20:08:19.715196+00:00",
  "heute": {
   "datum": "2026-12-28",
-  "suchen": 3,
+  "suchen": 9,
   "limit": 7
  },
- "nr": 19,
+ "nr": 21,
  "kalender": {
   "TFS-6": {
    "am": "2026-12-27",
@@ -1133,7 +1175,7 @@
   }
  },
  "hotelpreise": {
-  "HRG": 44
+  "HRG": 50
  },
  "geprueft_termine": {
   "HRG-2027-03-12-2027-03-17": {
@@ -1151,6 +1193,14 @@
   "HRG-2027-03-11-2027-03-17": {
    "am": "2026-12-28",
    "kalender": 129
+  },
+  "HRG-2027-03-13-2027-03-18": {
+   "am": "2026-12-28",
+   "kalender": 170
+  },
+  "HRG-2027-03-10-2027-03-15": {
+   "am": "2026-12-28",
+   "kalender": 175
   }
  },
  "bester": {
