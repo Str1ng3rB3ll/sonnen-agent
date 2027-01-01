@@ -1,27 +1,6 @@
 {
  "deals": [
   {
-   "id": "HRG-2027-03-12-2027-03-17",
-   "ort": "Hurghada",
-   "hin": "2027-03-12",
-   "zurueck": "2027-03-17",
-   "preis": 406,
-   "flug": 122,
-   "gepaeck": 70,
-   "gepaeck_geschaetzt": true,
-   "hotelpreis": 214,
-   "airline": "easyJet",
-   "abflug": "12:05",
-   "hotel": "Redcon Suits",
-   "note": 4.6,
-   "bewertungen": 1084,
-   "km": 1.8,
-   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEyKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
-   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-12&checkout=2027-03-17&group_adults=1",
-   "gefunden": "2026-12-27",
-   "filter": 3
-  },
-  {
    "id": "HRG-2027-03-11-2027-03-16",
    "ort": "Hurghada",
    "hin": "2027-03-11",
@@ -106,6 +85,27 @@
    "filter": 3
   },
   {
+   "id": "HRG-2027-03-12-2027-03-17",
+   "ort": "Hurghada",
+   "hin": "2027-03-12",
+   "zurueck": "2027-03-17",
+   "preis": 451,
+   "flug": 157,
+   "gepaeck": 70,
+   "gepaeck_geschaetzt": true,
+   "hotelpreis": 224,
+   "airline": "easyJet",
+   "abflug": "12:05",
+   "hotel": "Lilly Apartments Agency",
+   "note": 4.5,
+   "bewertungen": 596,
+   "km": 2.0,
+   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEyKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
+   "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Lilly+Apartments+Agency+Hurghada&checkin=2027-03-12&checkout=2027-03-17&group_adults=1",
+   "gefunden": "2027-01-01",
+   "filter": 3
+  },
+  {
    "id": "HRG-2027-03-03-2027-03-08",
    "ort": "Hurghada",
    "hin": "2027-03-03",
@@ -169,13 +169,13 @@
    "filter": 3
   }
  ],
- "geprueft": "2026-12-31T17:18:24.978266+00:00",
+ "geprueft": "2027-01-01T07:08:07.994695+00:00",
  "heute": {
-  "datum": "2026-12-31",
-  "suchen": 7,
+  "datum": "2027-01-01",
+  "suchen": 4,
   "limit": 7
  },
- "nr": 30,
+ "nr": 32,
  "kalender": {
   "TFS-6": {
    "am": "2026-12-31",
@@ -261,15 +261,20 @@
    ]
   },
   "LPA-6": {
-   "am": "2026-12-27",
+   "am": "2027-01-01",
    "ort": "Gran Canaria",
    "tage": 6,
-   "anzahl": 33,
+   "anzahl": 29,
    "billigste": [
     {
      "hin": "2027-03-17",
      "zurueck": "2027-03-22",
-     "preis": 203
+     "preis": 206
+    },
+    {
+     "hin": "2027-04-18",
+     "zurueck": "2027-04-23",
+     "preis": 230
     },
     {
      "hin": "2027-03-10",
@@ -277,44 +282,14 @@
      "preis": 244
     },
     {
-     "hin": "2027-04-18",
-     "zurueck": "2027-04-23",
-     "preis": 260
-    },
-    {
-     "hin": "2027-04-23",
-     "zurueck": "2027-04-28",
-     "preis": 260
-    },
-    {
-     "hin": "2027-03-02",
-     "zurueck": "2027-03-07",
-     "preis": 266
-    },
-    {
      "hin": "2027-01-17",
      "zurueck": "2027-01-22",
-     "preis": 268
+     "preis": 260
     },
     {
-     "hin": "2027-04-25",
-     "zurueck": "2027-04-30",
-     "preis": 280
-    },
-    {
-     "hin": "2027-03-16",
-     "zurueck": "2027-03-21",
-     "preis": 282
-    },
-    {
-     "hin": "2027-04-09",
-     "zurueck": "2027-04-14",
-     "preis": 282
-    },
-    {
-     "hin": "2027-03-09",
-     "zurueck": "2027-03-14",
-     "preis": 288
+     "hin": "2027-01-24",
+     "zurueck": "2027-01-29",
+     "preis": 265
     },
     {
      "hin": "2027-04-16",
@@ -322,24 +297,49 @@
      "preis": 297
     },
     {
-     "hin": "2027-01-24",
-     "zurueck": "2027-01-29",
-     "preis": 300
+     "hin": "2027-03-16",
+     "zurueck": "2027-03-21",
+     "preis": 307
+    },
+    {
+     "hin": "2027-03-02",
+     "zurueck": "2027-03-07",
+     "preis": 313
+    },
+    {
+     "hin": "2027-03-09",
+     "zurueck": "2027-03-14",
+     "preis": 313
     },
     {
      "hin": "2027-03-14",
      "zurueck": "2027-03-19",
-     "preis": 316
+     "preis": 323
+    },
+    {
+     "hin": "2027-04-25",
+     "zurueck": "2027-04-30",
+     "preis": 330
     },
     {
      "hin": "2027-01-26",
      "zurueck": "2027-01-31",
+     "preis": 334
+    },
+    {
+     "hin": "2027-01-10",
+     "zurueck": "2027-01-15",
      "preis": 340
     },
     {
      "hin": "2027-02-28",
      "zurueck": "2027-03-05",
      "preis": 340
+    },
+    {
+     "hin": "2027-01-19",
+     "zurueck": "2027-01-24",
+     "preis": 346
     }
    ]
   },
@@ -1221,18 +1221,6 @@
   "TFS": 102
  },
  "geprueft_termine": {
-  "HRG-2027-03-12-2027-03-17": {
-   "am": "2026-12-27",
-   "kalender": 122
-  },
-  "HRG-2027-03-11-2027-03-16": {
-   "am": "2026-12-27",
-   "kalender": 153
-  },
-  "HRG-2027-03-17-2027-03-22": {
-   "am": "2026-12-27",
-   "kalender": 167
-  },
   "HRG-2027-03-11-2027-03-17": {
    "am": "2026-12-28",
    "kalender": 129
@@ -1276,6 +1264,10 @@
   "HRG-2027-03-09-2027-03-14": {
    "am": "2026-12-31",
    "kalender": 204
+  },
+  "HRG-2027-03-12-2027-03-17": {
+   "am": "2027-01-01",
+   "kalender": 122
   }
  },
  "bester": {
@@ -1283,20 +1275,20 @@
   "ort": "Hurghada",
   "hin": "2027-03-12",
   "zurueck": "2027-03-17",
-  "preis": 406,
-  "flug": 122,
+  "preis": 451,
+  "flug": 157,
   "gepaeck": 70,
   "gepaeck_geschaetzt": true,
-  "hotelpreis": 214,
+  "hotelpreis": 224,
   "airline": "easyJet",
   "abflug": "12:05",
-  "hotel": "Redcon Suits",
-  "note": 4.6,
-  "bewertungen": 1084,
-  "km": 1.8,
+  "hotel": "Lilly Apartments Agency",
+  "note": 4.5,
+  "bewertungen": 596,
+  "km": 2.0,
   "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTEyKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTE3KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
-  "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Redcon+Suits+Hurghada&checkin=2027-03-12&checkout=2027-03-17&group_adults=1",
-  "gefunden": "2026-12-27",
+  "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Lilly+Apartments+Agency+Hurghada&checkin=2027-03-12&checkout=2027-03-17&group_adults=1",
+  "gefunden": "2027-01-01",
   "filter": 3
  }
 }
