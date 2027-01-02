@@ -89,20 +89,20 @@
    "ort": "Hurghada",
    "hin": "2027-03-03",
    "zurueck": "2027-03-08",
-   "preis": 462,
-   "flug": 180,
+   "preis": 461,
+   "flug": 177,
    "gepaeck": 70,
    "gepaeck_geschaetzt": true,
-   "hotelpreis": 212,
+   "hotelpreis": 214,
    "airline": "easyJet",
    "abflug": "07:00",
    "hotel": "Lilly Apartments Agency",
    "note": 4.5,
-   "bewertungen": 594,
+   "bewertungen": 596,
    "km": 2.0,
    "flug_link": "https://www.google.com/travel/flights?hl=de&gl=de&curr=EUR&tfs=CBwQAhooEgoyMDI3LTAzLTAzKABAB0gVUAdYFWoHCAESA0JFUnIHCAESA0hSRxooEgoyMDI3LTAzLTA4KABAB0gVUAdYFWoHCAESA0hSR3IHCAESA0JFUkABSAFqAhABcAGYAQE&tfu=EgIIAQ",
    "hotel_link": "https://www.booking.com/searchresults.de.html?ss=Lilly+Apartments+Agency+Hurghada&checkin=2027-03-03&checkout=2027-03-08&group_adults=1",
-   "gefunden": "2026-12-29",
+   "gefunden": "2027-01-02",
    "filter": 3
   },
   {
@@ -169,13 +169,13 @@
    "filter": 3
   }
  ],
- "geprueft": "2027-01-02T06:39:29.163882+00:00",
+ "geprueft": "2027-01-02T16:23:15.874696+00:00",
  "heute": {
   "datum": "2027-01-02",
-  "suchen": 4,
+  "suchen": 8,
   "limit": 7
  },
- "nr": 36,
+ "nr": 38,
  "kalender": {
   "TFS-6": {
    "am": "2026-12-31",
@@ -510,7 +510,7 @@
    ]
   },
   "AGA-6": {
-   "am": "2026-12-27",
+   "am": "2027-01-02",
    "ort": "Agadir",
    "tage": 6,
    "anzahl": 0,
@@ -1217,7 +1217,7 @@
   }
  },
  "hotelpreise": {
-  "HRG": 45,
+  "HRG": 43,
   "TFS": 102
  },
  "geprueft_termine": {
@@ -1226,8 +1226,8 @@
    "kalender": 174
   },
   "HRG-2027-03-03-2027-03-08": {
-   "am": "2026-12-29",
-   "kalender": 191
+   "am": "2027-01-02",
+   "kalender": 177
   },
   "HRG-2027-03-12-2027-03-18": {
    "am": "2026-12-29",
